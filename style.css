@@ -458,6 +458,7 @@ textarea {
 }
 
 @media(max-width: 380px) {
+
   .letters {
     gap: 6px;
   }
@@ -473,4 +474,5 @@ textarea {
   .countdown div {
     padding: 13px 2px;
   }
-  }
+
+}
