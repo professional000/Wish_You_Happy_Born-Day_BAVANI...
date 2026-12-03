@@ -100,50 +100,72 @@ for (let i = 0; i < 20; i++) {
 }
 
 
+
 // ==================================
-// BACKGROUND MUSIC
+// BACKGROUND MUSIC - FIXED VERSION
 // ==================================
 
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+// Music playback
 async function startMusic() {
-
   try {
+    bgMusic.volume = 0.7;
 
     await bgMusic.play();
-
-    musicStarted = true;
 
     musicBtn.textContent = "🎵 Music: ON";
 
   } catch (error) {
 
-    musicStarted = false;
+    console.error("Music Error:", error);
 
     musicBtn.textContent = "🎵 TAP FOR MUSIC";
-
   }
-
 }
 
+// Music ON / OFF
+musicBtn.addEventListener("click", async () => {
 
-// First user interaction starts music.
-// Clicking the music button itself is handled separately.
+  if (bgMusic.paused) {
 
-document.addEventListener(
-  "click",
-  function firstClick(event) {
+    await startMusic();
 
-    if (
-      !musicBtn.contains(event.target) &&
-      bgMusic.paused
-    ) {
+  } else {
 
-      startMusic();
+    bgMusic.pause();
 
-    }
+    musicBtn.textContent = "🎵 Music: OFF";
+  }
 
-  },
-  { once: true }
-);
+});
+
+// Music status
+bgMusic.addEventListener("play", () => {
+  musicBtn.textContent = "🎵 Music: ON";
+});
+
+bgMusic.addEventListener("pause", () => {
+  musicBtn.textContent = "🎵 Music: OFF";
+});
+
+bgMusic.addEventListener("error", () => {
+  console.error("Unable to load bg-music.mp3");
+  musicBtn.textContent = "🎵 MUSIC ERROR";
+});
+
+// Start music on first user interaction
+document.addEventListener("pointerdown", function firstInteraction(event) {
+
+  if (event.target.closest("#musicBtn")) return;
+
+  if (bgMusic.paused) {
+    startMusic();
+  }
+
+}, { once: true });
+
 
 
 // MUSIC ON / OFF BUTTON
