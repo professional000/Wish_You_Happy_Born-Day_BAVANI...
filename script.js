@@ -1,7 +1,8 @@
-/* ==================================
-   BAVANI BIRTHDAY WEBSITE
-   FINAL CORRECTED SCRIPT
-================================== */
+
+// ==================================
+// BAVANI BIRTHDAY WEBSITE
+// BACKGROUND MUSIC FIXED VERSION
+// ==================================
 
 
 // SETTINGS
@@ -37,8 +38,122 @@ let openedMessages = new Set();
 const pages = document.querySelectorAll(".page");
 const progressDots = document.querySelectorAll(".progress span");
 
+
+// ==================================
+// BACKGROUND MUSIC - FIXED
+// ==================================
+
 const bgMusic = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
+
+bgMusic.loop = true;
+bgMusic.preload = "auto";
+bgMusic.volume = 0.7;
+
+
+// START MUSIC
+
+async function startMusic() {
+
+  try {
+
+    await bgMusic.play();
+
+    musicStarted = true;
+
+    musicBtn.textContent = "🎵 Music: ON";
+
+  } catch (error) {
+
+    musicStarted = false;
+
+    musicBtn.textContent = "🎵 TAP FOR MUSIC";
+
+    console.error("Music playback error:", error);
+
+  }
+
+}
+
+
+// STOP MUSIC
+
+function stopMusic() {
+
+  bgMusic.pause();
+
+  musicStarted = false;
+
+  musicBtn.textContent = "🎵 Music: OFF";
+
+}
+
+
+// MUSIC BUTTON
+
+musicBtn.addEventListener("click", async function () {
+
+  if (bgMusic.paused) {
+
+    await startMusic();
+
+  } else {
+
+    stopMusic();
+
+  }
+
+});
+
+
+// FIRST USER INTERACTION
+
+document.addEventListener("pointerdown", function firstInteraction(event) {
+
+  if (musicBtn.contains(event.target)) {
+    return;
+  }
+
+  if (bgMusic.paused) {
+
+    startMusic();
+
+  }
+
+}, { once: true });
+
+
+// MUSIC PLAY EVENT
+
+bgMusic.addEventListener("play", function () {
+
+  musicStarted = true;
+
+  musicBtn.textContent = "🎵 Music: ON";
+
+});
+
+
+// MUSIC PAUSE EVENT
+
+bgMusic.addEventListener("pause", function () {
+
+  musicStarted = false;
+
+  musicBtn.textContent = "🎵 Music: OFF";
+
+});
+
+
+// MUSIC ERROR EVENT
+
+bgMusic.addEventListener("error", function () {
+
+  musicBtn.textContent = "⚠️ Music File Error";
+
+  console.error("Cannot load bg-music.mp3", bgMusic.error);
+
+});
 
 
 // ==================================
@@ -98,114 +213,6 @@ for (let i = 0; i < 20; i++) {
   petals.appendChild(petal);
 
 }
-
-
-
-// ==================================
-// BACKGROUND MUSIC - FIXED VERSION
-// ==================================
-
-const bgMusic = document.getElementById("bgMusic");
-const musicBtn = document.getElementById("musicBtn");
-
-// Music playback
-async function startMusic() {
-  try {
-    bgMusic.volume = 0.7;
-
-    await bgMusic.play();
-
-    musicBtn.textContent = "🎵 Music: ON";
-
-  } catch (error) {
-
-    console.error("Music Error:", error);
-
-    musicBtn.textContent = "🎵 TAP FOR MUSIC";
-  }
-}
-
-// Music ON / OFF
-musicBtn.addEventListener("click", async () => {
-
-  if (bgMusic.paused) {
-
-    await startMusic();
-
-  } else {
-
-    bgMusic.pause();
-
-    musicBtn.textContent = "🎵 Music: OFF";
-  }
-
-});
-
-// Music status
-bgMusic.addEventListener("play", () => {
-  musicBtn.textContent = "🎵 Music: ON";
-});
-
-bgMusic.addEventListener("pause", () => {
-  musicBtn.textContent = "🎵 Music: OFF";
-});
-
-bgMusic.addEventListener("error", () => {
-  console.error("Unable to load bg-music.mp3");
-  musicBtn.textContent = "🎵 MUSIC ERROR";
-});
-
-// Start music on first user interaction
-document.addEventListener("pointerdown", function firstInteraction(event) {
-
-  if (event.target.closest("#musicBtn")) return;
-
-  if (bgMusic.paused) {
-    startMusic();
-  }
-
-}, { once: true });
-
-
-
-// MUSIC ON / OFF BUTTON
-
-musicBtn.addEventListener("click", async () => {
-
-  if (bgMusic.paused) {
-
-    await startMusic();
-
-  } else {
-
-    bgMusic.pause();
-
-    musicStarted = false;
-
-    musicBtn.textContent = "🎵 Music: OFF";
-
-  }
-
-});
-
-
-// Keep button updated if audio stops or fails.
-
-bgMusic.addEventListener("play", () => {
-
-  musicStarted = true;
-
-  musicBtn.textContent = "🎵 Music: ON";
-
-});
-
-bgMusic.addEventListener("pause", () => {
-
-  musicStarted = false;
-
-  musicBtn.textContent = "🎵 Music: OFF";
-
-});
 
 
 // ==================================
@@ -359,8 +366,6 @@ function showPage(number) {
 
 function nextPage() {
 
-  // COUNTDOWN LOCK
-
   if (currentPage === 2) {
 
     const birthdayReached =
@@ -378,8 +383,6 @@ function nextPage() {
 
   }
 
-
-  // 26 MESSAGES LOCK
 
   if (currentPage === 4) {
 
@@ -410,8 +413,6 @@ function nextPage() {
 // ==================================
 
 function restart() {
-
-  // Reset PIN
 
   pin = "";
 
@@ -625,15 +626,11 @@ const letterStatus =
   document.getElementById("letterStatus");
 
 
-// Initially locked
-
 lettersNextButton.disabled = true;
 
 lettersNextButton.textContent =
   "OPEN ALL 26 MESSAGES 💌";
 
-
-// CREATE CARDS
 
 messages.forEach((message, index) => {
 
@@ -660,8 +657,6 @@ messages.forEach((message, index) => {
 
     card.textContent = message;
 
-    // Count this message only once
-
     openedMessages.add(index);
 
     card.style.boxShadow =
@@ -671,8 +666,6 @@ messages.forEach((message, index) => {
 
   }
 
-
-  // DOUBLE TAP FOR BOTH MOBILE AND DESKTOP
 
   let lastTap = 0;
 
@@ -778,8 +771,6 @@ function setupScratch() {
 
   ctx.scale(ratio, ratio);
 
-
-  // Scratch cover
 
   ctx.globalCompositeOperation = "source-over";
 
@@ -935,8 +926,6 @@ function checkScratch() {
   document.getElementById("scratchStatus").textContent =
     `Scratched: ${Math.floor(percentage)}% 💗`;
 
-
-  // REVEAL AT 80%
 
   if (percentage >= 80 && !scratchDone) {
 
